@@ -1,0 +1,27 @@
+<h2>Add New Ticket</h2>
+<form [formGroup]="ticketForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="title">Title:</label>
+    <input id="title" type="text" formControlName="title">
+    <div *ngIf="ticketForm.get('title')?.invalid && ticketForm.get('title')?.touched">Title is required.</div>
+  </div>
+  <div>
+    <label for="description">Description:</label>
+    <textarea id="description" formControlName="description"></textarea>
+    <div *ngIf="ticketForm.get('description')?.invalid && ticketForm.get('description')?.touched">Description is required.</div>
+  </div>
+  <div>
+    <label for="priority">Priority:</label>
+    <select id="priority" formControlName="priority">
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+  </div>
+  <div>
+    <label for="assignedUser">Assigned User:</label>
+    <input id="assignedUser" type="text" formControlName="assignedUser">
+    <div *ngIf="ticketForm.get('assignedUser')?.invalid && ticketForm.get('assignedUser')?.touched">Assigned User is required.</div>
+  </div>
+  <button type="submit" [disabled]="!ticketForm.valid">Add Ticket</button>
+</form>
